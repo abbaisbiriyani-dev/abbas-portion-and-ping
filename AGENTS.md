@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All owner-supplied facts (name, WhatsApp number, menu, branches) and the WhatsApp message builders live in `src/lib/restaurant.ts`; components import from it and never hard-code them. Why: one place to update when the owner sends details.
+- The site is one page (`src/routes/index.tsx`) made of section components in `src/components/site/`; navigation uses in-page `#id` anchors. Why: the owner asked for smooth scrolling between sections.
+- Order buttons are plain `<a>` links built with `whatsappUrl()`. Why: must work on Android, iPhone and desktop without scripts.
+- Colors, gradients and animations are tokens/utilities in `src/styles.css` (single dark crimson-and-gold theme, no light mode). Why: consistent brand.
