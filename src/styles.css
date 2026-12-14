@@ -332,6 +332,72 @@
   will-change: transform;
 }
 
+/* A fog bank rolling sideways; it dissolves at its lower edge so sections meet cleanly. */
+@utility smoke-wave {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--wave-h);
+  --tile: calc(var(--wave-h) * 1.4167);
+  mask-image: linear-gradient(to top, transparent, black 34%);
+  & > div {
+    position: absolute;
+    inset: 0 0 0 calc(-1 * var(--tile));
+    background-repeat: repeat-x;
+    background-size: var(--tile) 100%;
+    animation: smoke-drift var(--speed) linear infinite;
+    will-change: transform;
+  }
+}
+
+/* One smoke cloud: rises, turns, swells and fades, then forms again. */
+@utility smoke-puff {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  opacity: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: smoke-puff 26s linear infinite;
+  will-change: transform, opacity;
+}
+
+@utility smoke-puff-gold {
+  filter: sepia(1) saturate(2.2) brightness(1.05);
+}
+
+/* Warm light from below, glowing through the fog. */
+@utility smoke-gold-light {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background-image: radial-gradient(
+    ellipse 60% 70% at 55% 100%,
+    color-mix(in oklab, var(--gold) 30%, transparent),
+    color-mix(in oklab, var(--gold-deep) 10%, transparent) 55%,
+    transparent 75%
+  );
+  animation: glow-pulse 9s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+/* A soft dark cushion behind hero text so smoke never washes it out. */
+@utility text-scrim {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -3rem -4rem;
+    z-index: -1;
+    background-image: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--background) 82%, transparent),
+      color-mix(in oklab, var(--background) 55%, transparent) 60%,
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
 @utility smoke-glow {
   position: absolute;
   left: var(--smoke-x);
@@ -462,6 +528,23 @@
 @keyframes smoke-drift {
   to {
     transform: translate3d(var(--tile), 0, 0);
+  }
+}
+
+@keyframes smoke-puff {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
+  }
+  22% {
+    opacity: var(--o, 0.6);
+  }
+  60% {
+    opacity: calc(var(--o, 0.6) * 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0), var(--dy, -40vh), 0) scale(1.6) rotate(var(--spin, 40deg));
   }
 }
 

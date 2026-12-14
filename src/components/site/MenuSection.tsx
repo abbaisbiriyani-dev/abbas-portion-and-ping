@@ -113,7 +113,7 @@ export function MenuSection() {
   return (
     <section id="menu" className="bg-crimson-gradient relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
       {/* Smoke only behind the heading: the menu itself stays clear to read. */}
-      <Smoke variant="fog" particles className="-z-10 bottom-auto h-[42rem]" />
+      <Smoke variant="mist" particles className="-z-10 bottom-auto h-[42rem]" />
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Digital Menu" title="Our Menu">
           Pick your dish, choose the portion and quantity, and order straight on WhatsApp.

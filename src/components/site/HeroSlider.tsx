@@ -145,6 +145,12 @@ export function HeroSlider() {
     if (event.key === "ArrowLeft") goTo(index - 1);
   };
 
+  const trackClass = cn(
+    "absolute inset-0 flex will-change-transform",
+    !dragging && "transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)]",
+  );
+  const trackStyle = { transform: `translate3d(calc(${-index * 100}% + ${dragX}px), 0, 0)` };
+
   return (
     <section
       id="home"
@@ -158,100 +164,110 @@ export function HeroSlider() {
       onKeyDown={onKeyDown}
     >
       <div
-        className={cn(
-          "flex h-full touch-pan-y will-change-transform",
-          dragging ? "cursor-grabbing" : "cursor-grab transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)]",
-        )}
-        style={{ transform: `translate3d(calc(${-index * 100}% + ${dragX}px), 0, 0)` }}
+        className={cn("absolute inset-0 touch-pan-y", dragging ? "cursor-grabbing" : "cursor-grab")}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={swallowClickAfterDrag}
       >
-        {SLIDES.map((slide, i) => {
-          const active = i === index;
-          // Only the slide on screen and its neighbours carry smoke, to keep it light.
-          const distance = Math.abs(i - index);
-          const near = Math.min(distance, count - distance) <= 1;
-          return (
-            <div
-              key={slide.dish}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}: ${slide.dish}`}
-              aria-hidden={!active}
-              className="relative h-full w-full shrink-0 overflow-hidden"
-            >
-              {/* Parallax: the photo travels a little slower than its slide. */}
-              <div
-                className={cn(
-                  "absolute inset-y-0 -inset-x-[12%]",
-                  !dragging && "transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)]",
-                )}
-                style={{ transform: `translate3d(${(i - index) * -10}%, 0, 0)` }}
-              >
-                <img
-                  key={active ? "on" : "off"}
-                  src={slide.image}
-                  alt={slide.alt}
-                  draggable={false}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "auto"}
-                  decoding="async"
+        {/* Back: the photos, each with the steam of its own dish. */}
+        <div className={trackClass} style={trackStyle}>
+          {SLIDES.map((slide, i) => {
+            const active = i === index;
+            // Only the slide on screen and its neighbours carry smoke, to keep it light.
+            const distance = Math.abs(i - index);
+            const near = Math.min(distance, count - distance) <= 1;
+            return (
+              <div key={slide.dish} aria-hidden={!active} className="relative h-full w-full shrink-0 overflow-hidden">
+                {/* Parallax: the photo travels a little slower than its slide. */}
+                <div
                   className={cn(
-                    "h-full w-full object-cover object-[68%_30%] lg:object-center",
-                    active && "animate-kenburns",
+                    "absolute inset-y-0 -inset-x-[12%]",
+                    !dragging && "transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)]",
                   )}
-                />
-              </div>
-
-              {/* Smoke sits over the photo and under the shade, text and buttons. */}
-              {near ? <Smoke variant={slide.smoke} focused glow particles /> : null}
-              <div className="hero-shade absolute inset-0" />
-
-              {slide.badge ? (
-                <div className="animate-badge absolute top-24 right-4 flex size-24 -rotate-12 items-center justify-center rounded-full border-2 border-gold bg-primary text-center font-display text-sm leading-tight font-black tracking-wider text-gold uppercase shadow-[var(--shadow-gold)] sm:right-10 sm:size-32 sm:text-lg lg:top-32 lg:right-24">
-                  {slide.badge}
-                </div>
-              ) : null}
-
-              <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl flex-col px-5 pb-28 sm:px-8 lg:inset-y-0 lg:justify-center lg:pb-0">
-                <div key={active ? "on" : "off"} className={cn("max-w-xl", !active && "opacity-0")}>
-                  <p className={cn("mb-3 text-xs font-semibold tracking-[0.35em] text-gold uppercase", active && "animate-slide-in")}>
-                    ABBAI'S · {slide.dish}
-                  </p>
-                  <h1
+                  style={{ transform: `translate3d(${(i - index) * -10}%, 0, 0)` }}
+                >
+                  <img
+                    key={active ? "on" : "off"}
+                    src={slide.image}
+                    alt={slide.alt}
+                    draggable={false}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
                     className={cn(
-                      "text-4xl leading-[1.05] font-black text-foreground uppercase drop-shadow-lg sm:text-5xl lg:text-7xl",
-                      active && "animate-slide-in [animation-delay:120ms]",
+                      "h-full w-full object-cover object-[68%_30%] lg:object-center",
+                      active && "animate-kenburns",
                     )}
-                  >
-                    {slide.heading}
-                  </h1>
-                  {slide.description ? (
-                    <p className={cn("mt-4 text-base text-foreground/90 sm:text-xl", active && "animate-rise [animation-delay:260ms]")}>
-                      {slide.description}
+                  />
+                </div>
+                {near ? <Smoke variant={slide.smoke} focused glow /> : null}
+                <div className="hero-shade absolute inset-0" />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Middle: rolling smoke that frames the dish and keeps moving while the dishes change. */}
+        <Smoke variant="frame" particles />
+
+        {/* Front: headings, prices and order buttons, always above the smoke. */}
+        <div className={trackClass} style={trackStyle}>
+          {SLIDES.map((slide, i) => {
+            const active = i === index;
+            return (
+              <div
+                key={slide.dish}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}: ${slide.dish}`}
+                aria-hidden={!active}
+                className="relative h-full w-full shrink-0 overflow-hidden"
+              >
+                {slide.badge ? (
+                  <div className="animate-badge absolute top-24 right-4 flex size-24 -rotate-12 items-center justify-center rounded-full border-2 border-gold bg-primary text-center font-display text-sm leading-tight font-black tracking-wider text-gold uppercase shadow-[var(--shadow-gold)] sm:right-10 sm:size-32 sm:text-lg lg:top-32 lg:right-24">
+                    {slide.badge}
+                  </div>
+                ) : null}
+
+                <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl flex-col px-5 pb-28 sm:px-8 lg:inset-y-0 lg:justify-center lg:pb-0">
+                  <div key={active ? "on" : "off"} className={cn("text-scrim max-w-xl", !active && "opacity-0")}>
+                    <p className={cn("mb-3 text-xs font-semibold tracking-[0.35em] text-gold uppercase", active && "animate-slide-in")}>
+                      ABBAI'S · {slide.dish}
                     </p>
-                  ) : null}
-                  <div className={cn("mt-6 flex flex-wrap items-center gap-5", active && "animate-rise [animation-delay:400ms]")}>
-                    {slide.price !== undefined ? (
-                      <p className="font-display text-5xl font-black text-gold-gradient sm:text-6xl">
-                        {formatPrice(slide.price)}
+                    <h1
+                      className={cn(
+                        "text-4xl leading-[1.05] font-black text-foreground uppercase drop-shadow-lg sm:text-5xl lg:text-7xl",
+                        active && "animate-slide-in [animation-delay:120ms]",
+                      )}
+                    >
+                      {slide.heading}
+                    </h1>
+                    {slide.description ? (
+                      <p className={cn("mt-4 text-base text-foreground/90 sm:text-xl", active && "animate-rise [animation-delay:260ms]")}>
+                        {slide.description}
                       </p>
                     ) : null}
-                    <OrderLink
-                      message={quickOrderMessage(slide.dish, slide.price)}
-                      ariaLabel={`Order ${slide.dish} on WhatsApp`}
-                      className="px-8 text-base"
-                      {...(active ? {} : { tabIndex: -1 })}
-                    />
+                    <div className={cn("mt-6 flex flex-wrap items-center gap-5", active && "animate-rise [animation-delay:400ms]")}>
+                      {slide.price !== undefined ? (
+                        <p className="font-display text-5xl font-black text-gold-gradient sm:text-6xl">
+                          {formatPrice(slide.price)}
+                        </p>
+                      ) : null}
+                      <OrderLink
+                        message={quickOrderMessage(slide.dish, slide.price)}
+                        ariaLabel={`Order ${slide.dish} on WhatsApp`}
+                        className="px-8 text-base"
+                        {...(active ? {} : { tabIndex: -1 })}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
       <button
