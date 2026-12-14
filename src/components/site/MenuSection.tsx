@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Smoke } from "./Smoke";
 import { Minus, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MENU, formatPrice, menuOrderMessage, type MenuCategory, type MenuItem } from "@/lib/restaurant";
@@ -110,7 +111,9 @@ export function MenuSection() {
   const totalVisible = categories.reduce((sum, category) => sum + category.visible.length, 0);
 
   return (
-    <section id="menu" className="bg-crimson-gradient px-4 py-20 sm:px-6 md:py-28">
+    <section id="menu" className="bg-crimson-gradient relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      {/* Smoke only behind the heading: the menu itself stays clear to read. */}
+      <Smoke variant="fog" particles className="-z-10 bottom-auto h-[42rem]" />
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Digital Menu" title="Our Menu">
           Pick your dish, choose the portion and quantity, and order straight on WhatsApp.

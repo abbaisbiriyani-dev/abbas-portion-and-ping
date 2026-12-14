@@ -11,6 +11,7 @@ import {
 } from "@/lib/restaurant";
 import { Logo, OrderLink, Ornament, Reveal, SectionHeading, WhatsAppIcon } from "./shared";
 import { NAV_LINKS } from "./Navbar";
+import { GoldCorners, Smoke } from "./Smoke";
 import hyderabadi from "@/assets/hyderabadi.webp";
 import mandi from "@/assets/mandi.webp";
 import biriyani from "@/assets/biriyani.webp";
@@ -23,8 +24,9 @@ const GENERAL_MESSAGE = `Hello ${SHORT_NAME}! I would like to place an order.`;
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden px-4 py-20 sm:px-6 md:py-28">
-      <div className="smoke top-10 -left-20 size-96" />
+    <section id="about" className="relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      <Smoke variant="fog" particles className="-z-10" />
+      <GoldCorners />
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <Reveal className="relative mx-auto w-full max-w-lg">
           <div className="gold-frame">
@@ -68,7 +70,8 @@ export function About() {
 
 export function Noodles() {
   return (
-    <section id="noodles" className="px-4 py-20 sm:px-6 md:py-28">
+    <section id="noodles" className="relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      <Smoke variant="subtle" className="-z-10" />
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Wok Fresh" title="Noodles" />
         <Reveal>
@@ -100,8 +103,9 @@ export function Noodles() {
 
 export function Burgers() {
   return (
-    <section id="burgers" className="bg-ember-gradient relative overflow-hidden px-4 py-20 sm:px-6 md:py-28">
-      <div className="smoke bottom-0 left-1/3 size-[28rem]" />
+    <section id="burgers" className="bg-ember-gradient relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      <Smoke variant="cinematic" particles className="-z-10" />
+      <GoldCorners />
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
         <Reveal className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <span className="animate-badge mb-6 inline-flex -rotate-3 items-center rounded-full border-2 border-gold bg-primary px-6 py-2 font-display text-lg font-black tracking-[0.2em] text-gold uppercase shadow-[var(--shadow-gold)]">
@@ -148,7 +152,8 @@ const GALLERY = [
 
 export function Gallery() {
   return (
-    <section id="gallery" className="px-4 py-20 sm:px-6 md:py-28">
+    <section id="gallery" className="relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      <Smoke variant="fog" className="-z-10" />
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Crave It" title="Food Gallery" />
         <ul className="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
@@ -179,7 +184,9 @@ export function Gallery() {
 
 export function Locations() {
   return (
-    <section id="locations" className="bg-crimson-gradient px-4 py-20 sm:px-6 md:py-28">
+    <section id="locations" className="bg-crimson-gradient relative isolate overflow-hidden px-4 py-20 sm:px-6 md:py-28">
+      <Smoke variant="fog" particles className="-z-10" />
+      <GoldCorners />
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow="Find Us" title="Our Locations">
           Two branches, ready to serve you.

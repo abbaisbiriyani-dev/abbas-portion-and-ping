@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatPrice, quickOrderMessage } from "@/lib/restaurant";
 import { OrderLink } from "./shared";
+import { Smoke, type SmokeVariant } from "./Smoke";
 import hyderabadi from "@/assets/hyderabadi.webp";
 import mandi from "@/assets/mandi.webp";
 import biriyani from "@/assets/biriyani.webp";
@@ -17,6 +18,7 @@ type Slide = {
   image: string;
   alt: string;
   badge?: string;
+  smoke: SmokeVariant;
 };
 
 const SLIDES: Slide[] = [
@@ -27,6 +29,7 @@ const SLIDES: Slide[] = [
     price: 180,
     image: hyderabadi,
     alt: "Steaming Hyderabadi chicken biryani in a copper pot",
+    smoke: "steam",
   },
   {
     dish: "Mandi",
@@ -35,6 +38,7 @@ const SLIDES: Slide[] = [
     price: 220,
     image: mandi,
     alt: "Chicken mandi platter with rice and grilled chicken",
+    smoke: "thick",
   },
   {
     dish: "Biryani",
@@ -43,18 +47,21 @@ const SLIDES: Slide[] = [
     price: 140,
     image: biriyani,
     alt: "Chennai style chicken biriyani served on a banana leaf",
+    smoke: "swirl",
   },
   {
     dish: "Noodles",
     heading: "Noodles That Hit Different",
     image: noodles,
     alt: "Noodles lifted from a hot wok",
+    smoke: "subtle",
   },
   {
     dish: "Burger",
     heading: "Meet Your New Favourite Burger",
     image: burger,
     alt: "Juicy chicken burger with melting cheese",
+    smoke: "cinematic",
     badge: "New Launch",
   },
 ];
@@ -164,6 +171,9 @@ export function HeroSlider() {
       >
         {SLIDES.map((slide, i) => {
           const active = i === index;
+          // Only the slide on screen and its neighbours carry smoke, to keep it light.
+          const distance = Math.abs(i - index);
+          const near = Math.min(distance, count - distance) <= 1;
           return (
             <div
               key={slide.dish}
@@ -196,9 +206,9 @@ export function HeroSlider() {
                 />
               </div>
 
+              {/* Smoke sits over the photo and under the shade, text and buttons. */}
+              {near ? <Smoke variant={slide.smoke} focused glow particles /> : null}
               <div className="hero-shade absolute inset-0" />
-              <div className="smoke bottom-[30%] left-[45%] size-72" />
-              <div className="smoke bottom-[20%] left-[65%] size-96 [animation-delay:-5s]" />
 
               {slide.badge ? (
                 <div className="animate-badge absolute top-24 right-4 flex size-24 -rotate-12 items-center justify-center rounded-full border-2 border-gold bg-primary text-center font-display text-sm leading-tight font-black tracking-wider text-gold uppercase shadow-[var(--shadow-gold)] sm:right-10 sm:size-32 sm:text-lg lg:top-32 lg:right-24">

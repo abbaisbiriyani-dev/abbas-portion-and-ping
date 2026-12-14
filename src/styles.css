@@ -278,13 +278,84 @@
   }
 }
 
-@utility smoke {
+/* Smoke: transparent textures that travel exactly one repeat per loop, so the loop has no seam. */
+@utility smoke-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --smoke-x: 55%;
+  --smoke-y: 36%;
+  @media (width >= 64rem) {
+    --smoke-x: 66%;
+    --smoke-y: 52%;
+  }
+  &[data-paused="true"] * {
+    animation-play-state: paused;
+  }
+}
+
+/* Smoke fades in at the bottom and thins out towards the top. */
+@utility smoke-mask {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to top, transparent, black 16%, black 52%, transparent 96%);
+  .smoke-focus > & {
+    mask-image:
+      radial-gradient(ellipse 62% 70% at var(--smoke-x) var(--smoke-y), black 25%, transparent 78%),
+      linear-gradient(to top, transparent, black 12%, black 60%, transparent 98%);
+    mask-composite: intersect;
+  }
+}
+
+@utility smoke-sway {
+  position: absolute;
+  inset: -8%;
+  animation: smoke-sway 15s ease-in-out infinite alternate;
+}
+
+@utility smoke-rise {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--tile)) 0;
+  background-repeat: repeat;
+  background-size: var(--tile) var(--tile);
+  animation: smoke-rise var(--speed) linear infinite;
+  will-change: transform;
+}
+
+@utility smoke-drift {
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--tile));
+  background-repeat: repeat;
+  background-size: var(--tile) var(--tile);
+  animation: smoke-drift var(--speed) linear infinite;
+  will-change: transform;
+}
+
+@utility smoke-glow {
+  position: absolute;
+  left: var(--smoke-x);
+  top: var(--smoke-y);
+  width: min(90vw, 46rem);
+  aspect-ratio: 1;
+  margin: calc(min(90vw, 46rem) / -2) 0 0 calc(min(90vw, 46rem) / -2);
+  border-radius: 9999px;
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--gold) 34%, transparent),
+    color-mix(in oklab, var(--gold-deep) 12%, transparent) 55%,
+    transparent
+  );
+  animation: glow-pulse 8s ease-in-out infinite alternate;
+}
+
+@utility gold-particle {
   position: absolute;
   border-radius: 9999px;
-  pointer-events: none;
-  background-image: radial-gradient(closest-side, oklch(1 0 0 / 16%), transparent);
-  filter: blur(28px);
-  animation: smoke-rise 11s ease-in-out infinite;
+  opacity: 0;
+  background-color: var(--gold-bright);
+  box-shadow: 0 0 8px 2px color-mix(in oklab, var(--gold) 70%, transparent);
+  animation: particle-rise 16s linear infinite;
 }
 
 @utility animate-kenburns {
@@ -383,16 +454,53 @@
 }
 
 @keyframes smoke-rise {
+  to {
+    transform: translate3d(0, calc(-1 * var(--tile)), 0);
+  }
+}
+
+@keyframes smoke-drift {
+  to {
+    transform: translate3d(var(--tile), 0, 0);
+  }
+}
+
+@keyframes smoke-sway {
+  from {
+    opacity: 0.7;
+    transform: translate3d(-3%, 0, 0) rotate(-2deg) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(3%, -1.5%, 0) rotate(2deg) scale(1.1);
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes particle-rise {
   0% {
     opacity: 0;
-    transform: translate3d(0, 20%, 0) scale(0.8);
+    transform: translate3d(0, 0, 0) scale(0.6);
   }
-  40% {
+  15% {
     opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
   }
   100% {
     opacity: 0;
-    transform: translate3d(6%, -60%, 0) scale(1.5);
+    transform: translate3d(var(--dx, 0), -55vh, 0) scale(1.1);
   }
 }
 

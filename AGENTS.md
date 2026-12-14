@@ -35,3 +35,4 @@ use the editor.
 - The site is one page (`src/routes/index.tsx`) made of section components in `src/components/site/`; navigation uses in-page `#id` anchors. Why: the owner asked for smooth scrolling between sections.
 - Order buttons are plain `<a>` links built with `whatsappUrl()`. Why: must work on Android, iPhone and desktop without scripts.
 - Colors, gradients and animations are tokens/utilities in `src/styles.css` (single dark crimson-and-gold theme, no light mode). Why: consistent brand.
+- All smoke, glow and gold-dust effects come from `Smoke` in `src/components/site/Smoke.tsx` (CSS-animated tiling textures, `pointer-events: none`, paused off-screen); a layer's travel per loop must equal its tile size. Why: seamless loop at low CPU without blocking taps.
