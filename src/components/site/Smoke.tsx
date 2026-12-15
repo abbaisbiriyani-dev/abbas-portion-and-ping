@@ -142,6 +142,9 @@ const WAVES: Record<SmokeVariant, Wave[]> = {
 };
 
 // Fixed values (not random) so the server and the browser draw the same particles.
+/** One dial for how strong all smoke looks; the owner asked for it fainter. */
+const STRENGTH = 0.5;
+
 const PARTICLES = [
   { left: 6, bottom: 8, size: 3, seconds: 13, delay: -2, dx: 30 },
   { left: 14, bottom: 22, size: 2, seconds: 17, delay: -9, dx: -20 },
@@ -215,7 +218,7 @@ export function Smoke({
                     "--tile": `${layer.tile}px`,
                     "--speed": `${layer.seconds}s`,
                     backgroundImage: `url(${layer.texture})`,
-                    opacity: layer.opacity,
+                    opacity: layer.opacity * STRENGTH,
                   } as CSSProperties
                 }
               />
@@ -227,7 +230,7 @@ export function Smoke({
         <div
           key={i}
           className={cn("smoke-wave", wave.flip && "-scale-x-100")}
-          style={{ "--wave-h": wave.height, "--speed": `${wave.seconds}s`, opacity: wave.opacity } as CSSProperties}
+          style={{ "--wave-h": wave.height, "--speed": `${wave.seconds}s`, opacity: wave.opacity * STRENGTH } as CSSProperties}
         >
           <div style={{ backgroundImage: `url(${fogBank.url})` }} />
         </div>
@@ -248,7 +251,7 @@ export function Smoke({
               "--dx": puff.dx,
               "--dy": puff.dy,
               "--spin": `${puff.spin}deg`,
-              "--o": puff.opacity,
+              "--o": puff.opacity * STRENGTH,
             } as CSSProperties
           }
         />
