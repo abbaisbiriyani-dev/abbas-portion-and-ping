@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { RESTAURANT_NAME, whatsappUrl } from "@/lib/restaurant";
-import logoAsset from "@/assets/abbais-logo.webp.asset.json";
+import logoAsset from "@/assets/abbais-logo.webp";
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -35,7 +35,7 @@ export function Logo({ className, large = false }: { className?: string; large?:
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <img
-        src={logoAsset.url}
+        src={logoAsset}
         alt=""
         width={large ? 96 : 52}
         height={large ? 96 : 52}

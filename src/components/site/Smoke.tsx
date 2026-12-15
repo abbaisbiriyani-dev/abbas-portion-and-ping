@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import wisps from "@/assets/smoke-a.webp.asset.json";
-import plume from "@/assets/smoke-b.webp.asset.json";
-import haze from "@/assets/smoke-c.webp.asset.json";
-import cloud from "@/assets/smoke-puff-1.webp.asset.json";
-import ribbon from "@/assets/smoke-puff-2.webp.asset.json";
-import billow from "@/assets/smoke-puff-3.webp.asset.json";
-import fogBank from "@/assets/smoke-wave.webp.asset.json";
+import wisps from "@/assets/smoke-a.webp";
+import plume from "@/assets/smoke-b.webp";
+import haze from "@/assets/smoke-c.webp";
+import cloud from "@/assets/smoke-puff-1.webp";
+import ribbon from "@/assets/smoke-puff-2.webp";
+import billow from "@/assets/smoke-puff-3.webp";
+import fogBank from "@/assets/smoke-wave.webp";
 
 export type SmokeVariant = "steam" | "thick" | "swirl" | "subtle" | "cinematic" | "fog" | "mist" | "frame";
 
@@ -24,34 +24,34 @@ type Layer = {
 
 const LAYERS: Record<SmokeVariant, Layer[]> = {
   steam: [
-    { texture: wisps.url, tile: 620, seconds: 22, motion: "rise", opacity: 0.7, sway: 13 },
-    { texture: haze.url, tile: 900, seconds: 34, motion: "rise", opacity: 0.6, sway: 19, flip: true },
+    { texture: wisps, tile: 620, seconds: 22, motion: "rise", opacity: 0.7, sway: 13 },
+    { texture: haze, tile: 900, seconds: 34, motion: "rise", opacity: 0.6, sway: 19, flip: true },
   ],
   thick: [
-    { texture: plume.url, tile: 820, seconds: 30, motion: "rise", opacity: 0.9, sway: 15 },
-    { texture: haze.url, tile: 1100, seconds: 42, motion: "rise", opacity: 0.8, sway: 21, flip: true },
-    { texture: wisps.url, tile: 1000, seconds: 70, motion: "drift", opacity: 0.5, sway: 17 },
+    { texture: plume, tile: 820, seconds: 30, motion: "rise", opacity: 0.9, sway: 15 },
+    { texture: haze, tile: 1100, seconds: 42, motion: "rise", opacity: 0.8, sway: 21, flip: true },
+    { texture: wisps, tile: 1000, seconds: 70, motion: "drift", opacity: 0.5, sway: 17 },
   ],
   swirl: [
-    { texture: wisps.url, tile: 700, seconds: 28, motion: "rise", opacity: 0.7, sway: 9, flip: true },
-    { texture: plume.url, tile: 900, seconds: 55, motion: "drift", opacity: 0.65, sway: 11 },
-    { texture: haze.url, tile: 1000, seconds: 38, motion: "rise", opacity: 0.6, sway: 14 },
+    { texture: wisps, tile: 700, seconds: 28, motion: "rise", opacity: 0.7, sway: 9, flip: true },
+    { texture: plume, tile: 900, seconds: 55, motion: "drift", opacity: 0.65, sway: 11 },
+    { texture: haze, tile: 1000, seconds: 38, motion: "rise", opacity: 0.6, sway: 14 },
   ],
   subtle: [
-    { texture: wisps.url, tile: 560, seconds: 20, motion: "rise", opacity: 0.5, sway: 12 },
-    { texture: haze.url, tile: 900, seconds: 36, motion: "rise", opacity: 0.45, sway: 18, flip: true },
+    { texture: wisps, tile: 560, seconds: 20, motion: "rise", opacity: 0.5, sway: 12 },
+    { texture: haze, tile: 900, seconds: 36, motion: "rise", opacity: 0.45, sway: 18, flip: true },
   ],
   cinematic: [
-    { texture: haze.url, tile: 1300, seconds: 80, motion: "drift", opacity: 0.6, sway: 23 },
-    { texture: plume.url, tile: 1100, seconds: 60, motion: "rise", opacity: 0.45, sway: 19, flip: true },
+    { texture: haze, tile: 1300, seconds: 80, motion: "drift", opacity: 0.6, sway: 23 },
+    { texture: plume, tile: 1100, seconds: 60, motion: "rise", opacity: 0.45, sway: 19, flip: true },
   ],
   fog: [
-    { texture: haze.url, tile: 1200, seconds: 90, motion: "drift", opacity: 0.4, sway: 25 },
-    { texture: plume.url, tile: 1000, seconds: 50, motion: "rise", opacity: 0.32, sway: 19, flip: true },
+    { texture: haze, tile: 1200, seconds: 90, motion: "drift", opacity: 0.4, sway: 25 },
+    { texture: plume, tile: 1000, seconds: 50, motion: "rise", opacity: 0.32, sway: 19, flip: true },
   ],
   mist: [
-    { texture: haze.url, tile: 1200, seconds: 90, motion: "drift", opacity: 0.4, sway: 25 },
-    { texture: plume.url, tile: 1000, seconds: 50, motion: "rise", opacity: 0.32, sway: 19, flip: true },
+    { texture: haze, tile: 1200, seconds: 90, motion: "drift", opacity: 0.4, sway: 25 },
+    { texture: plume, tile: 1000, seconds: 50, motion: "rise", opacity: 0.32, sway: 19, flip: true },
   ],
   frame: [],
 };
@@ -81,41 +81,41 @@ const FOOD_Y = "calc(100% - var(--smoke-y))";
 
 const PUFFS: Record<SmokeVariant, Puff[]> = {
   steam: [
-    { texture: ribbon.url, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 14, delay: 0, dx: "3vw", dy: "-26vh", spin: 14, opacity: 0.6 },
-    { texture: ribbon.url, left: `calc(${FOOD_X} + 9%)`, bottom: FOOD_Y, size: SMALL, seconds: 17, delay: -8, dx: "-2vw", dy: "-30vh", spin: -18, opacity: 0.5 },
+    { texture: ribbon, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 14, delay: 0, dx: "3vw", dy: "-26vh", spin: 14, opacity: 0.6 },
+    { texture: ribbon, left: `calc(${FOOD_X} + 9%)`, bottom: FOOD_Y, size: SMALL, seconds: 17, delay: -8, dx: "-2vw", dy: "-30vh", spin: -18, opacity: 0.5 },
   ],
   thick: [
-    { texture: cloud.url, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 20, delay: 0, dx: "5vw", dy: "-28vh", spin: 40, opacity: 0.5 },
-    { texture: billow.url, left: `calc(${FOOD_X} - 12%)`, bottom: `calc(${FOOD_Y} - 6%)`, size: MID, seconds: 24, delay: -11, dx: "-6vw", dy: "-24vh", spin: -50, opacity: 0.45 },
+    { texture: cloud, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 20, delay: 0, dx: "5vw", dy: "-28vh", spin: 40, opacity: 0.5 },
+    { texture: billow, left: `calc(${FOOD_X} - 12%)`, bottom: `calc(${FOOD_Y} - 6%)`, size: MID, seconds: 24, delay: -11, dx: "-6vw", dy: "-24vh", spin: -50, opacity: 0.45 },
   ],
   swirl: [
-    { texture: ribbon.url, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 16, delay: 0, dx: "8vw", dy: "-22vh", spin: 120, opacity: 0.55 },
-    { texture: billow.url, left: `calc(${FOOD_X} + 8%)`, bottom: FOOD_Y, size: SMALL, seconds: 21, delay: -9, dx: "-9vw", dy: "-26vh", spin: -140, opacity: 0.45 },
+    { texture: ribbon, left: FOOD_X, bottom: FOOD_Y, size: MID, seconds: 16, delay: 0, dx: "8vw", dy: "-22vh", spin: 120, opacity: 0.55 },
+    { texture: billow, left: `calc(${FOOD_X} + 8%)`, bottom: FOOD_Y, size: SMALL, seconds: 21, delay: -9, dx: "-9vw", dy: "-26vh", spin: -140, opacity: 0.45 },
   ],
   subtle: [
-    { texture: ribbon.url, left: FOOD_X, bottom: FOOD_Y, size: SMALL, seconds: 15, delay: 0, dx: "2vw", dy: "-24vh", spin: 10, opacity: 0.45 },
+    { texture: ribbon, left: FOOD_X, bottom: FOOD_Y, size: SMALL, seconds: 15, delay: 0, dx: "2vw", dy: "-24vh", spin: 10, opacity: 0.45 },
   ],
   cinematic: [
-    { texture: billow.url, left: `calc(${FOOD_X} - 20%)`, bottom: `calc(${FOOD_Y} - 14%)`, size: MID, seconds: 26, delay: 0, dx: "24vw", dy: "-18vh", spin: 60, opacity: 0.45 },
-    { texture: cloud.url, left: `calc(${FOOD_X} + 16%)`, bottom: `calc(${FOOD_Y} - 10%)`, size: MID, seconds: 30, delay: -14, dx: "-20vw", dy: "-22vh", spin: -45, opacity: 0.4, gold: true },
+    { texture: billow, left: `calc(${FOOD_X} - 20%)`, bottom: `calc(${FOOD_Y} - 14%)`, size: MID, seconds: 26, delay: 0, dx: "24vw", dy: "-18vh", spin: 60, opacity: 0.45 },
+    { texture: cloud, left: `calc(${FOOD_X} + 16%)`, bottom: `calc(${FOOD_Y} - 10%)`, size: MID, seconds: 30, delay: -14, dx: "-20vw", dy: "-22vh", spin: -45, opacity: 0.4, gold: true },
   ],
   fog: [
-    { texture: cloud.url, left: "2%", bottom: "8%", size: MID, seconds: 30, delay: 0, dx: "16vw", dy: "-36vh", spin: 50, opacity: 0.4 },
-    { texture: billow.url, left: "98%", bottom: "12%", size: MID, seconds: 36, delay: -16, dx: "-14vw", dy: "-40vh", spin: -60, opacity: 0.4 },
-    { texture: ribbon.url, left: "50%", bottom: "4%", size: SMALL, seconds: 24, delay: -9, dx: "4vw", dy: "-34vh", spin: 25, opacity: 0.3, gold: true },
+    { texture: cloud, left: "2%", bottom: "8%", size: MID, seconds: 30, delay: 0, dx: "16vw", dy: "-36vh", spin: 50, opacity: 0.4 },
+    { texture: billow, left: "98%", bottom: "12%", size: MID, seconds: 36, delay: -16, dx: "-14vw", dy: "-40vh", spin: -60, opacity: 0.4 },
+    { texture: ribbon, left: "50%", bottom: "4%", size: SMALL, seconds: 24, delay: -9, dx: "4vw", dy: "-34vh", spin: 25, opacity: 0.3, gold: true },
   ],
   mist: [
-    { texture: billow.url, left: "0%", bottom: "30%", size: MID, seconds: 32, delay: 0, dx: "14vw", dy: "-18vh", spin: 45, opacity: 0.35 },
-    { texture: cloud.url, left: "100%", bottom: "40%", size: MID, seconds: 38, delay: -17, dx: "-14vw", dy: "-20vh", spin: -55, opacity: 0.35 },
+    { texture: billow, left: "0%", bottom: "30%", size: MID, seconds: 32, delay: 0, dx: "14vw", dy: "-18vh", spin: 45, opacity: 0.35 },
+    { texture: cloud, left: "100%", bottom: "40%", size: MID, seconds: 38, delay: -17, dx: "-14vw", dy: "-20vh", spin: -55, opacity: 0.35 },
   ],
   frame: [
-    { texture: cloud.url, left: "4%", bottom: "6%", size: BIG, seconds: 26, delay: 0, dx: "20vw", dy: "-46vh", spin: 55, opacity: 0.8 },
-    { texture: billow.url, left: "96%", bottom: "4%", size: BIG, seconds: 30, delay: -11, dx: "-18vw", dy: "-52vh", spin: -65, opacity: 0.85 },
-    { texture: cloud.url, left: "60%", bottom: "0%", size: MID, seconds: 24, delay: -6, dx: "7vw", dy: "-38vh", spin: 35, opacity: 0.55, gold: true },
-    { texture: billow.url, left: "0%", bottom: "44%", size: MID, seconds: 34, delay: -20, dx: "13vw", dy: "-30vh", spin: -40, opacity: 0.45 },
-    { texture: ribbon.url, left: "100%", bottom: "58%", size: MID, seconds: 32, delay: -15, dx: "-11vw", dy: "-26vh", spin: 30, opacity: 0.5 },
-    { texture: billow.url, left: "22%", bottom: "2%", size: BIG, seconds: 28, delay: -14, dx: "-10vw", dy: "-40vh", spin: -50, opacity: 0.7 },
-    { texture: cloud.url, left: "84%", bottom: "8%", size: BIG, seconds: 33, delay: -25, dx: "9vw", dy: "-44vh", spin: 70, opacity: 0.7 },
+    { texture: cloud, left: "4%", bottom: "6%", size: BIG, seconds: 26, delay: 0, dx: "20vw", dy: "-46vh", spin: 55, opacity: 0.8 },
+    { texture: billow, left: "96%", bottom: "4%", size: BIG, seconds: 30, delay: -11, dx: "-18vw", dy: "-52vh", spin: -65, opacity: 0.85 },
+    { texture: cloud, left: "60%", bottom: "0%", size: MID, seconds: 24, delay: -6, dx: "7vw", dy: "-38vh", spin: 35, opacity: 0.55, gold: true },
+    { texture: billow, left: "0%", bottom: "44%", size: MID, seconds: 34, delay: -20, dx: "13vw", dy: "-30vh", spin: -40, opacity: 0.45 },
+    { texture: ribbon, left: "100%", bottom: "58%", size: MID, seconds: 32, delay: -15, dx: "-11vw", dy: "-26vh", spin: 30, opacity: 0.5 },
+    { texture: billow, left: "22%", bottom: "2%", size: BIG, seconds: 28, delay: -14, dx: "-10vw", dy: "-40vh", spin: -50, opacity: 0.7 },
+    { texture: cloud, left: "84%", bottom: "8%", size: BIG, seconds: 33, delay: -25, dx: "9vw", dy: "-44vh", spin: 70, opacity: 0.7 },
   ],
 };
 
@@ -232,7 +232,7 @@ export function Smoke({
           className={cn("smoke-wave", wave.flip && "-scale-x-100")}
           style={{ "--wave-h": wave.height, "--speed": `${wave.seconds}s`, opacity: wave.opacity * STRENGTH } as CSSProperties}
         >
-          <div style={{ backgroundImage: `url(${fogBank.url})` }} />
+          <div style={{ backgroundImage: `url(${fogBank})` }} />
         </div>
       ))}
       {WAVES[variant].length > 0 ? <div className="smoke-gold-light" /> : null}

@@ -36,3 +36,4 @@ use the editor.
 - Order buttons are plain `<a>` links built with `whatsappUrl()`. Why: must work on Android, iPhone and desktop without scripts.
 - Colors, gradients and animations are tokens/utilities in `src/styles.css` (single dark crimson-and-gold theme, no light mode). Why: consistent brand.
 - All smoke, glow and gold-dust effects come from `Smoke` in `src/components/site/Smoke.tsx` (CSS-animated tiling textures, `pointer-events: none`, paused off-screen); a layer's travel per loop must equal its tile size. Why: seamless loop at low CPU without blocking taps.
+- Every image the site shows (logo, smoke textures, food photos) is a real file in `src/assets/` imported directly, never a `.asset.json` pointer or a `/__l5e/` URL. Why: the site is also deployed on Vercel, where pointer URLs return 404.
